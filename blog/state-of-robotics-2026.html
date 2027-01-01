@@ -36,7 +36,8 @@
     article > blockquote { border-left: 3px solid #1d5b9b; border-radius: 0 10px 10px 0; font-size: 14.5px }
     blockquote p { margin: 0 }
     figure { margin: 22px 0 }
-    img, video { width: 100%; border-radius: 10px; display: block; margin-bottom: 8px }
+    img, video, .shoelace-demo { width: 100%; border-radius: 10px; display: block; margin-bottom: 8px }
+    .shoelace-demo { aspect-ratio: 16 / 9; border: 0 }
     video { background: #1c1f24; max-height: 65vh; min-width: 0 }
     .task-clips, .release-clips { display: grid; gap: 10px; align-items: start }
     .task-clips { grid-template-columns: repeat(3, minmax(0, 1fr)) }
@@ -101,7 +102,12 @@
   <figcaption>Sorting tools, meshing gears, and plugging in a cable with a parallel-jaw gripper in simulation. Videos: <a href="https://berkeleyautomation.github.io/agentic-robotics/">UC Berkeley AUTOLab’s VABAR demonstrations</a>.</figcaption>
 </figure>
 <p>I worry about inference cost and latency if the robot has to consult a model with a trillion parameters every time it needs to adjust its grip.</p>
-<p>My bigger question is how far a coding agent can take us when a task calls for dexterity. I like <a href="https://lexfridman.com/russ-tedrake/">Russ Tedrake’s example of tying shoelaces</a>. How do you teach a robot to tie anyone’s shoes? It probably doesn’t need to track every fiber in the laces. But as one hand holds a loop open and the other pulls a second loop through, the robot needs to know which strand to grasp, how much tension to maintain, and when to let go. I can see an agent writing down the steps. I’m less sure it can write the controller that coordinates all those fingers. Even turning a rigid object in one hand is still an active research problem <a href="#ref-8" aria-label="Reference 8">[8]</a>.</p>
+<p>My bigger question is how far a coding agent can take us when a task calls for dexterity. I like <a href="https://lexfridman.com/russ-tedrake/">Russ Tedrake’s example of tying shoelaces</a>. How do you teach a robot to tie anyone’s shoes? It probably doesn’t need to track every fiber in the laces. But watch Ian Fieggen’s fingers as he threads two loops through the same opening from opposite sides. How does the robot know where to pinch each loop, how much tension to keep on the laces, and when to let go?</p>
+<figure>
+  <iframe class="shoelace-demo" title="Ian Fieggen demonstrates how to tie a secure shoelace knot by hand" loading="lazy" src="https://www.youtube-nocookie.com/embed/1RbaIo4VdbA?start=112&amp;playsinline=1" allowfullscreen></iframe>
+  <figcaption><a href="https://www.youtube.com/watch?v=1RbaIo4VdbA&amp;t=112s">Ian Fieggen’s secure shoelace knot</a>, as shown in <a href="https://slides.com/russtedrake/fall23-lec01#/10">Russ Tedrake’s introductory MIT lecture on robotic manipulation</a>.</figcaption>
+</figure>
+<p>I can see an agent writing down the steps. I’m less sure it can write the controller that coordinates all those fingers. Even turning a rigid object in one hand is still an active research problem <a href="#ref-8" aria-label="Reference 8">[8]</a>.</p>
 <figure>
   <video controls playsinline preload="none" aria-label="A multifingered robot hand turns a cube toward a target orientation" poster="https://play-policy.github.io/static/posters/real_07.jpg" src="https://play-policy.github.io/static/videos/real_07.mp4"></video>
   <figcaption>Watch how the fingers take turns holding and moving the cube. The hand has to change its grip without dropping the object. Video: <a href="https://play-policy.github.io/">He et al., PlayPolicy</a>.</figcaption>
